@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-theme-workbench",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "type": "module",
   "description": "Five themes for the DeepSeek Harness Web client. Each ships a light and a dark palette.",
   "license": "MIT",
@@ -36,14 +36,14 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=22",
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.18.4"
+    "@deepseek-ai/schemastery": "~3.20.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh": "^0.3.0-rc.2"
   },
   "dsh": {
     "manifestVersion": 1,

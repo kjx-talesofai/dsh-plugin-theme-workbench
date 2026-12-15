@@ -10,7 +10,7 @@ Five themes for the **DeepSeek Harness** Web client. Each ships a **light and a 
   <a href="https://github.com/kjx-talesofai/dsh-plugin-theme-workbench/releases"><img src="https://img.shields.io/github/v/release/kjx-talesofai/dsh-plugin-theme-workbench?label=release&style=flat-square&color=blue" alt="release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/kjx-talesofai/dsh-plugin-theme-workbench?label=license&style=flat-square&color=green" alt="license"></a>
   <a href="https://github.com/kjx-talesofai/dsh-plugin-theme-workbench/actions/workflows/ci.yml"><img src="https://github.com/kjx-talesofai/dsh-plugin-theme-workbench/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"></a>
-  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.2.0--rc.1-blueviolet?style=flat-square" alt="DSH >= 0.2.0-rc.1">
+  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-blueviolet?style=flat-square" alt="DSH >= 0.3.0-rc.2">
 </p>
 
 > dsh-plugin-theme-workbench — 五套主题，每套都带浅色与深色，米白是默认
@@ -28,7 +28,7 @@ Five themes for the **DeepSeek Harness** Web client. Each ships a **light and a 
 
 | 填入 | 形式 |
 |---|---|
-| GitHub | `github:kjx-talesofai/dsh-plugin-theme-workbench#v0.1.4`（当前可用） |
+| GitHub | `github:kjx-talesofai/dsh-plugin-theme-workbench#v0.2.0`（当前可用） |
 | 本地目录 | 绝对路径，例如 `/path/to/dsh-plugin-theme-workbench` |
 
 装完**重启桌面端**（host 半边只在启动时加载）。之后换主题**不用刷新、也不用再重启**。
@@ -44,7 +44,7 @@ Five themes for the **DeepSeek Harness** Web client. Each ships a **light and a 
 
 **卸载**：DSH「插件」列表里卸载 `dsh-plugin-theme-workbench` → 重启。主题选择留在你 profile 的 `cordis.patch.yml` 里，想一起清掉就把那段 `- id: theme-workbench` 删掉。
 
-**老实说（实测范围）**：只在 **macOS（Apple Silicon）+ DSH Desktop 0.2.0-rc.2** 上端到端跑过（浅色、深色、切换、落盘、卡片观感都实际看过）；升级到 **0.2.1-rc.2** 后重核：本插件写入的 86 个 `--dsw-alias-*` 名字在打包产物里一个都没少，设置里「外观」那一行也还在。Windows / Linux 未测；DSH 升级后上游契约可能变化，见下方 Compatibility。
+**老实说（实测范围）**：端到端观感是在 **macOS（Apple Silicon）+ DSH Desktop 0.2.0-rc.2** 上实际看过（浅色、深色、切换、落盘、卡片观感）；0.2.1-rc.2 与 **0.3.0-rc.2** 都重新核对过：本插件写入的 86 个 `--dsw-alias-*` 名字仍全部存在，启动注入与主题配色在 0.3.0-rc.2 实测生效。Windows / Linux 未测；DSH 升级后上游契约可能变化，见下方 Compatibility。
 
 </details>
 
@@ -76,7 +76,7 @@ Each theme is **three seed colours per mode** — a canvas, an ink and an accent
 Use DSH's plugin install dialog (**Add plugin**) with either of these, then restart the desktop app:
 
 ```text
-github:kjx-talesofai/dsh-plugin-theme-workbench#v0.1.4   # GitHub, pinned to this release
+github:kjx-talesofai/dsh-plugin-theme-workbench#v0.2.0   # GitHub, pinned to this release
 /absolute/path/to/dsh-plugin-theme-workbench             # local checkout (dev)
 ```
 
@@ -85,10 +85,14 @@ github:kjx-talesofai/dsh-plugin-theme-workbench#v0.1.4   # GitHub, pinned to thi
 CLI equivalent:
 
 ```sh
-dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-theme-workbench#v0.1.4
+dsh plugin --profile desktop add github:kjx-talesofai/dsh-plugin-theme-workbench#v0.2.0
 ```
 
 To upgrade, uninstall first and then install the new revision — reinstalling over an existing row is not supported.
+
+**DSH version:** 0.2.0 targets the breaking DSH 0.3 plugin APIs and requires
+`^0.3.0-rc.2` through `engines.dsh`; DSH 0.2.x refuses it with
+`incompatible-version` (use v0.1.4 there).
 
 ## Usage
 
@@ -164,7 +168,7 @@ Everything above is measured by the test suite: the direction of every step, the
 
 ## Compatibility
 
-Verified end-to-end on **macOS (Apple Silicon) · DSH Desktop 0.2.0-rc.2**, with the light and dark palettes, live switching and persistence all confirmed by eye and by inspecting the running theme service. Re-checked after the app moved to **0.2.1-rc.2**: all 86 `--dsw-alias-*` names this plugin writes are still declared by the shipped bundle (read out of `app.asar`, not assumed), and its row still seats in General.
+Verified end-to-end on **macOS (Apple Silicon) · DSH Desktop 0.2.0-rc.2**, with the light and dark palettes, live switching and persistence all confirmed by eye and by inspecting the running theme service. Re-checked on **0.2.1-rc.2** and again on **0.3.0-rc.2**: all 86 `--dsw-alias-*` names this plugin writes are still declared by the shipped bundle (read out of `app.asar`, not assumed), its row still seats in General, and the boot global paints the chosen palette on 0.3.0-rc.2.
 
 Upstream contracts this plugin depends on, all pinned by the test suite:
 
@@ -175,9 +179,12 @@ Upstream contracts this plugin depends on, all pinned by the test suite:
 | `Config` needs `toJSON`; the namespace is the Loader row id; only `.volatile()` fields are page-writable | `dsh-settings` |
 | `kind: 'global'` index-injection rows | `dsh-host-webserver` |
 | A client bundle needs `dsh.client.platform` **and** `exports["./client"]` | `dsh-client-modules` |
-| The 107 `--dsw-alias-*` names and their light/dark values | `dsh-client-ui-theme` |
+| The `--dsw-alias-*` names and their light/dark values (141 declared in 0.3.0-rc.2; this plugin writes the 86 structural ones) | `dsh-client-ui-theme` |
 
-Not tested: Windows, Linux, and DSH versions other than 0.2.0-rc.2 and 0.2.1-rc.2. Run `npm test` first after a DSH upgrade — the allowlist of token names is a deliberate snapshot, so an upstream rename fails loudly instead of silently leaking the built-in colour.
+Not tested: Windows, Linux, and DSH versions other than 0.2.0-rc.2, 0.2.1-rc.2
+and 0.3.0-rc.2. Run `npm test` first after a DSH upgrade — the allowlist of token
+names is a deliberate snapshot, so an upstream rename fails loudly instead of
+silently leaking the built-in colour.
 
 ## Development
 
